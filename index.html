@@ -63,7 +63,7 @@ li{border-top:1px solid var(--line);padding:.8rem 0}
 const $=id=>document.getElementById(id);
 function unlock(){
   const v=$('pw').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
-  if(v==='186'||v==='1806'){$('lock').hidden=true;$('ask').hidden=false;scrollTo(0,0)}
+  if((v==='186'||v==='1806')&&Date.now()<new Date(2027,0,1).getTime())$('err').textContent='التاريخ صح ❤️ بس الجواب مش هيفتح غير لما العداد يخلص.';else if(v==='186'||v==='1806'){$('lock').hidden=true;$('ask').hidden=false;scrollTo(0,0)}
   else $('err').textContent='التاريخ مش صح، جربي تاني.';
 }
 $('open').onclick=unlock;
@@ -104,7 +104,7 @@ setInterval(()=>{if(!l.hidden)heart(Math.random()*innerWidth*.9,innerHeight-30)}
 (()=>{
 const l=document.getElementById('letter');
 const add=h=>{const d=document.createElement('div');d.className='box';d.innerHTML=h;l.appendChild(d);return d};
-add('<p>العد التنازلي لـ 2027</p><p id="count"></p>');
+document.querySelector('#lock h1').after(add('<p>فاضل على 2027</p><p id="count"></p>'));
 add('<p>بتحبيني؟</p><button id="yes">أيوه</button><button id="no">لأ</button><p id="ans" aria-live="polite"></p>');
 add('<p>برطمان الرسايل 🫙</p><p>الرسايل اللي هتطلع دي جزء صغير من أسباب حبي ليكي</p><button id="jar">طلّعي رسالة</button><p id="msg" aria-live="polite"></p>');
 const q=id=>document.getElementById(id);
